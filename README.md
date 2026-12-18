@@ -1,8 +1,3 @@
-> [!NOTE]
-> Progress on this repository is frozen since December 17th, 2026, as directed by our instructor. Check out the latest version here: [NewHero](https://github.com/LPDJulius/heros)
-
-
-
 <div align="center">
 
 # Hero
