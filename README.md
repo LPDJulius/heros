@@ -22,7 +22,7 @@ python3 moteur.py Histoire_E7
 ```
 
 > [!NOTE]
-> For Windows users: if `python3` doesn’t work, use this command instead:
+> For Windows users: if `python3` doesn’t work, try using this command instead:
 >
 > ```bash
 > python moteur.py Histoire_E7
