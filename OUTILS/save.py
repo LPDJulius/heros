@@ -11,12 +11,10 @@ totalPages:int = 52
 def pathToSlot(slotNumber:int=1)->str:
     pathToOUTILS = os.path.dirname(os.path.abspath(__file__))
 
-    res:str=os.path.join(pathToOUTILS,f"save{slotNumber}.json")
-    return res
+    return os.path.join(pathToOUTILS,f"save{slotNumber}.json")
 
 def savefileDesc(savefile:dict)->str:
-    res:str= f"Level {savefile["gameState"]["level"]} {savefile["gameState"]["class"].capitalize()}, page {savefile["page"]}/{savefile.get("total",totalPages)}"
-    return res
+    return f"Level {savefile["gameState"]["level"]} {savefile["gameState"]["class"].capitalize()}, page {savefile["page"]}/{savefile.get("total",totalPages)}"
 
 def saveGame(gameState:dict,slotNumber:int=1,page:int=1)->bool:
     res:bool=False
@@ -34,6 +32,13 @@ def loadSave(slotNumber:int=1)->dict:
             content:dict = json.load(file)
         if "gameState" in content and "page" in content: #double-checking for Justin
             res=content
+    return res
+
+def deleteSave(slotNumber:int=1)->bool:
+    res:bool=False
+    if hasSavefile(slotNumber):
+        os.remove(pathToSlot(slotNumber))
+        res=True
     return res
 
 def hasSavefile(slotNumber:int=1)->bool:
