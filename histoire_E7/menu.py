@@ -10,35 +10,6 @@ def menu() -> dict:
     display("Press enter to start the game.")
 
     isNew:bool=True
-    gameState: dict = {
-        "name": name,
-        "class": "",
-        "lastHit": 0,
-        "lastMissed": False,
-        "maxHealth": 1,
-        "maxStamina": 0,
-        "maxMana": 0,
-        "consumables": {"potion":dict(),"scroll":dict(), "enemy drop":dict(), "other":dict()},
-        "maxStorage": 3,
-        "level": 1,
-        "XP": 0,
-        "health": 1,
-        "stamina": 0,
-        "mana": 0,
-        "ally": None,
-        "hasSpared": False,
-        "firstLoop": True,
-        "tempStatModifier": {"health":0,"maxHealth":0,"phyStrength":0,"magicStrength":0,"dodge":0},
-        "phyStrength": 1,
-        "magicStrength": 1, #multiplicator for each spell
-        "phyDefense": 0,
-        "magicDefense": 0,
-        "dodge":0.05,
-        "gold": 0,
-        "inventory": [],
-        "equipped": {"weapon":None, "armor":None,"amulet":None},
-        "unlockedAttacks": ["Cute Punch"]
-    }
 
     choices:list=[]
     slots:list=[]
@@ -66,6 +37,36 @@ def menu() -> dict:
             name = getAnswer("Greetings, adventurer. What may your name be?")
             if name == "":
                 display("Please enter a name that is not blank.")
+        
+        gameState: dict = {
+            "name": name,
+            "class": "",
+            "lastHit": 0,
+            "lastMissed": False,
+            "maxHealth": 1,
+            "maxStamina": 0,
+            "maxMana": 0,
+            "consumables": {"potion":dict(),"scroll":dict(), "enemy drop":dict(), "other":dict()},
+            "maxStorage": 3,
+            "level": 1,
+            "XP": 0,
+            "health": 1,
+            "stamina": 0,
+            "mana": 0,
+            "ally": None,
+            "hasSpared": False,
+            "firstLoop": True,
+            "tempStatModifier": {"health":0,"maxHealth":0,"phyStrength":0,"magicStrength":0,"dodge":0},
+            "phyStrength": 1,
+            "magicStrength": 1, #multiplicator for each spell
+            "phyDefense": 0,
+            "magicDefense": 0,
+            "dodge":0.05,
+            "gold": 0,
+            "inventory": [],
+            "equipped": {"weapon":None, "armor":None,"amulet":None},
+            "unlockedAttacks": ["Cute Punch"]
+        }
         
         printText("Pick your class : ")
         sleep(20*speed)
