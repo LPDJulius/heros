@@ -2,9 +2,9 @@ from OUTILS.display import *
 
 def page1(gameState: dict) -> int:
     res: int = -2                  # par défaut : cas non prévu
-    savedPage:int=gameState.pop("page",1) #save page here and delete with fallback to page1 avoiding crash
-    if savedPage>1:
-        return savedPage #yeahh gonna have to use a return for this one, would look very ugly otherwise
+    skipToSavedPage:int=gameState.pop("page",1) #save page here and delete with fallback to page1 avoiding crash
+    if skipToSavedPage>1:
+        return skipToSavedPage #yeahh gonna have to use a return for this one, would look very ugly otherwise
 
     display("As you walk towards your first dungeon, you find a hooded figure next to the entrance, staring at you.")
     display("Dungeon Master: " + gameState["name"] + ", is it?")
