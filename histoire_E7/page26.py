@@ -13,7 +13,7 @@ def page26(gameState: dict) -> int:
         display("Congratulations, you have angered the Dev Gods!")
         display("You are now cursed with Rabies. Your HP has been divided by 2.")
 
-        applyTempStat(gameState,"maxHealth",gameState["maxHealth"]//2)
+        applyTempStat(gameState,"maxHealth",-gameState["maxHealth"]//2)
     elif not hasWon:
         res=-1
 
