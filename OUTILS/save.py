@@ -14,6 +14,10 @@ def pathToSlot(slotNumber:int=1)->str:
     res:str=os.path.join(pathToOUTILS,f"save{slotNumber}.json")
     return res
 
+def savefileDesc(savefile:dict)->str:
+    res:str= f"Level {savefile["gameState"]["level"]} {savefile["gameState"]["class"].capitalize()}, page {savefile["page"]}/{savefile.get("total",totalPages)}"
+    return res
+
 def saveGame(gameState:dict,slotNumber:int=1,page:int=1)->bool:
     res:bool=False
     if 1 <= slotNumber <= maxSaves:
@@ -28,7 +32,7 @@ def loadSave(slotNumber:int=1)->dict:
     if hasSavefile(slotNumber):
         with open(pathToSlot(slotNumber),"r") as file:
             content:dict = json.load(file)
-        if "gameState" in content and "page" in content:
+        if "gameState" in content and "page" in content: #double-checking for Justin
             res=content
     return res
 
