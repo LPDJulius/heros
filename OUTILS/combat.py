@@ -6,7 +6,7 @@ from OUTILS.shop import changeAmountConsumables
 from OUTILS.levels import *
 from OUTILS.progressBar import *
 from ASCII.ascii_heroes import *
-from OUTILS.save import saveGame, hasSavefile
+from OUTILS.save import saveGame, hasSavefile, maxSaves
 
 """
 Fonctions annexes pour les combats.
