@@ -8,6 +8,7 @@ def menu() -> dict:
     """Création du personnage : retourne le dictionnaire gameState."""
     display("Press enter to start the game.")
 
+    isNew:bool=True
     gameState: dict = {
         "name": name,
         "class": "",
@@ -50,10 +51,13 @@ def menu() -> dict:
         if getChoices(["Load savefile","Start a new game"], ["",""]) == 0:
             selectedSlot:int = getChoices(choices, len(choices)*[""])
             savefile:dict = loadSave(slots[selectedSlot])
+            gameState = savefile["gameState"]
             display("Savefile succesfully loaded.")
-        else: display("Starting new game.")
+            isNew:bool=False
+        else: 
+            display("Starting new game.")
 
-    else:
+    if isNew:
         printText("=== CHARACTER CREATION ===\n")
         sleep(20*speed)
         name:str = ""
