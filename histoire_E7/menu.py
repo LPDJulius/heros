@@ -20,18 +20,20 @@ def menu() -> dict:
 
     if len(choices) > 0:
         display("Savefiles detected. Do you want to load one or start a new game?") #handle multiple savefiles
-        choice:str="Back"
-        while choice=="Back":
+        chosen:str="Back"
+        while chosen=="Back":
             if getChoices(["Load savefile","Start a new game"],["",""]) == 0:
                 slotChoices:list = choices + ["Back"]
                 selectedSlot:int = getChoices(slotChoices,len(slotChoices)*[""])
-                choice = slotChoices[selectedSlot]
-                if choice!="Back":
+                chosen = slotChoices[selectedSlot]
+                if choesen!="Back":
                     savefile:dict = loadSave(slots[selectedSlot])
                     gameState = savefile["gameState"]
                     gameState["page"] = savefile["page"]
                     display("Savefile succesfully loaded.")
                     isNew = False
+            else:
+                chosen = "Start a new game"
         else: 
             display("Starting new game.")
 
