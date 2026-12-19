@@ -12,7 +12,7 @@ Made with ❤️ for the terminal gamers out there.
 
 ## How to Play
 
-1. Download the ZIP file from the [Releases section](https://github.com/GitPowerInc/heros/releases).
+1. Download the ZIP file from the [Releases section](https://github.com/LPDJulius/heros/releases).
 2. Unzip the file.
 3. Open a terminal in the extracted folder.
 4. Run the following command:
