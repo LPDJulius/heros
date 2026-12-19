@@ -11,10 +11,10 @@ def page26(gameState: dict) -> int:
     hasWon:bool = combat(gameState, enemyList)
     if hasWon:
         display("Congratulations, you have angered the Dev Gods!")
-        display("You are now cursed with Rabies.")
+        display("You are now cursed with Rabies. Your HP has been divided by 2.")
 
-        gameState["maxHealth"]//=2
-        gameState["health"]//=2
+        gameState["tempStatModifier"]["health"]=-gameState["health"]//2
+        gameState["tempStatModifier"]["maxHealth"]=-gameState["maxHealth"]//2
     elif not hasWon:
         res=-1
 

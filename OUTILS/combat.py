@@ -595,3 +595,19 @@ def regen(gameState:dict):
         if gameState[key] > gameState[f"max{key.capitalize()}"]:
             gameState[key] = gameState[f"max{key.capitalize()}"]
     display(f"You gained {keyGain[0]} stamina and {keyGain[1]} mana.")
+
+
+def applyTempStat(gameState:dict, stat:str="health", amount:int=0, addEffect:bool=True)->None:
+    baseStat:str = stat.toLowerCase()   #fetching stat from maxStat
+    if stat not in gameState["tempStatModifier"]: #add entry for new stat
+        gameState["tempStatModifier"][stat] = 0
+    if addEffect:
+        gameState["tempStatModifier"][stat] += amount
+        gameState[stat] += amount
+        if maxStat in gameState: 
+            gameState[maxStat] += amount
+    #todo: lower stat when ceiling is lowered (ie: health)
+    else:
+        gameState[stat] -= gameState["tempStatModifier"][stat]
+        gameState["tempStatModifier"][stat] = 0
+    return None
