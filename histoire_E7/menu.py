@@ -26,7 +26,7 @@ def menu() -> dict:
                 slotChoices:list = choices + ["Back"]
                 selectedSlot:int = getChoices(slotChoices,len(slotChoices)*[""])
                 chosen = slotChoices[selectedSlot]
-                if choesen!="Back":
+                if chosen!="Back":
                     savefile:dict = loadSave(slots[selectedSlot])
                     gameState = savefile["gameState"]
                     gameState["page"] = savefile["page"]
