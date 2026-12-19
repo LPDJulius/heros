@@ -24,6 +24,7 @@ def menu() -> dict:
             selectedSlot:int = getChoices(choices, len(choices)*[""])
             savefile:dict = loadSave(slots[selectedSlot])
             gameState = savefile["gameState"]
+            gameState["page"] = savefile["page"] 
             display("Savefile succesfully loaded.")
             isNew:bool=False
         else: 
