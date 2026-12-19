@@ -6,7 +6,7 @@ from OUTILS.shop import changeAmountConsumables
 from OUTILS.levels import *
 from OUTILS.progressBar import *
 from ASCII.ascii_heroes import *
-from OUTILS.save import saveGame
+from OUTILS.save import saveGame, hasSavefile
 
 """
 Fonctions annexes pour les combats.
@@ -412,9 +412,15 @@ def playerTurn(gameState:dict, enemies:list, firstTurn:bool)->None:
             changeEquipment(gameState)
             optionList.remove("Change equipment")
         elif chosenOption == "Save game progress":
-            saveGame(gameState)
-            display("Progress succesfully saved.")
-            optionList.remove("Save game progress")
+            saving=True
+            if hasSavefile():
+                printText("Slot capacity is full, so your first savefile will be overwritten. Would you like to proceed anyway?\n")
+                if getChoices(["Overwrite savefile","Keep current"],["","Savefile was not overwritten."]) != 0:
+                    saving=False
+            if saving:
+                saveGame(gameState)
+                display("Progress succesfully saved.")
+                optionList.remove("Save game progress")
         else:
             print("Warning: that choice is not supported (from playerTurn)")
     return None
