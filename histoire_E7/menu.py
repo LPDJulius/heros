@@ -3,6 +3,7 @@ from random import randint, random, sample
 from time import *
 from OUTILS.progressBar import showBars
 from ASCII.ascii_heroes import character
+from OUTILS.save import *
 
 def menu() -> dict:
     """Création du personnage : retourne le dictionnaire gameState."""
