@@ -7,14 +7,7 @@ from ASCII.ascii_heroes import character
 def menu() -> dict:
     """Création du personnage : retourne le dictionnaire gameState."""
     display("Press enter to start the game.")
-    printText("=== CHARACTER CREATION ===\n")
-    sleep(30*speed)
-    name:str = ""
-    while name == "":
-        name = getAnswer("Greetings, adventurer. What may your name be?")
-        if name == "":
-            display("Please enter a name that is not blank.")
-    classe: list = ["Knight", "Wizard", "Archer"]
+
     gameState: dict = {
         "name": name,
         "class": "",
@@ -45,39 +38,63 @@ def menu() -> dict:
         "unlockedAttacks": ["Cute Punch"]
     }
 
-    printText("Pick your class : ")
-    sleep(20*speed)
-    choix: int = getChoices(["Knight", "Wizard", "Archer"],["","",""])
-    if choix == 0:
-        gameState["phyStrength"] = 7
-        gameState["health"] = 20
-        gameState["stamina"] = 10
-        gameState["mana"]=7
-        gameState["maxMana"]=7
-        gameState["maxStamina"] = 10
-        gameState["class"] = "knight"
+    choices:list=[]
+    slots:list=[]
+    for slotNumber in range(1,maxSaves+1):
+        if hasSavefile(slotNumber):
+            slots.append(slotNumber)
+            choices.append(savefileDesc(loadSave(slotNumber)))
 
-    elif choix == 1:
-        gameState["magicStrength"] = 10
-        gameState["health"] = 12
-        gameState["mana"]=10
-        gameState["maxMana"]=10
-        gameState["stamina"] = 7
-        gameState["maxStamina"] = 7
-        gameState["class"] = "wizard"
+    if len(choices) > 0:
+        display("1 savefile detected. Do you want to load it or start a new game?")
+        if getChoices(["Load savefile","Start a new game"], ["",""]) == 0:
+            selectedSlot:int = getChoices(choices, len(choices)*[""])
+            savefile:dict = loadSave(slots[selectedSlot])
+            display("Savefile succesfully loaded.")
+        else: display("Starting new game.")
+
+    else:
+        printText("=== CHARACTER CREATION ===\n")
+        sleep(20*speed)
+        name:str = ""
+        while name == "":
+            name = getAnswer("Greetings, adventurer. What may your name be?")
+            if name == "":
+                display("Please enter a name that is not blank.")
+        
+        printText("Pick your class : ")
+        sleep(20*speed)
+        choix: int = getChoices(["Knight", "Wizard", "Archer"],["","",""])
+        if choix == 0:
+            gameState["phyStrength"] = 7
+            gameState["health"] = 20
+            gameState["stamina"] = 10
+            gameState["mana"]=7
+            gameState["maxMana"]=7
+            gameState["maxStamina"] = 10
+            gameState["class"] = "knight"
+
+        elif choix == 1:
+            gameState["magicStrength"] = 10
+            gameState["health"] = 12
+            gameState["mana"]=10
+            gameState["maxMana"]=10
+            gameState["stamina"] = 7
+            gameState["maxStamina"] = 7
+            gameState["class"] = "wizard"
 
 
-    elif choix == 2:
-        gameState["phyStrength"] = 7
-        gameState["health"] = 18
-        gameState["mana"]=6
-        gameState["maxMana"]=6
-        gameState["stamina"] = 8
-        gameState["maxStamina"] = 8
-        gameState["class"] = "archer"
+        elif choix == 2:
+            gameState["phyStrength"] = 7
+            gameState["health"] = 18
+            gameState["mana"]=6
+            gameState["maxMana"]=6
+            gameState["stamina"] = 8
+            gameState["maxStamina"] = 8
+            gameState["class"] = "archer"
 
-    gameState["maxHealth"] = gameState["health"]
-    #gameState["class"] = class[int(choix)-1]
+        gameState["maxHealth"] = gameState["health"]
+        #gameState["class"] = class[int(choix)-1]
 
     display(f"Welcome to the dungeon, honorable {gameState['class'].capitalize()}! Here are your stats :") #add ascii and showBars maybe with a full on cool scene when you discover your player
     for name, val in list(gameState.items())[18:]: #prints whatever shit you find in gameState LMAO
