@@ -414,14 +414,14 @@ def playerTurn(gameState:dict, enemies:list, firstTurn:bool)->None:
         elif chosenOption == "Save game progress":
             saving=True
             isFull:bool=True
-            targetSlot:int=1
+            targetSlot:int=maxSaves
             for slot in range(1,maxSaves+1):
                 if not hasSavefile(slot) and isFull:
                     targetSlot=slot
                     isFull=False
             if isFull:
-                printText("Slot capacity is full, so your first savefile will be overwritten. Would you like to proceed anyway?\n")
-                if getChoices(["Overwrite savefile","Keep current"],["","Savefile was not overwritten."]) != 0:
+                printText("Slot capacity is full, so your last savefile will be overwritten. Would you like to proceed anyway?\n")
+                if getChoices(["Overwrite savefile","Keep current"],["","Savefile was not overwritten."]) != 0: #idea: pick which savefile you want to overwrite
                     saving=False
             if saving:
                 saveGame(gameState,targetSlot)
