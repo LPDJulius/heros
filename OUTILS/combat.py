@@ -598,6 +598,14 @@ def regen(gameState:dict):
 
 
 def applyTempStat(gameState:dict, stat:str="health", amount:int=0, addEffect:bool=True)->None:
+    """Temp change a stat. Changes associated baseStat when ceiling is changed (ie: if maxHealth is divided, so is health)
+
+    Args:
+        gameState (dict): User gameState
+        stat (str, optional): Which stat to change. Defaults to "health".
+        amount (int, optional): How much to add, negative to lower it. Defaults to 0.
+        addEffect (bool, optional): use True to apply statChange and False to reset. Defaults to True.
+    """
     baseStat:str = stat
     if stat not in gameState["tempStatModifier"]: #add entry for new stat
         gameState["tempStatModifier"][stat] = 0

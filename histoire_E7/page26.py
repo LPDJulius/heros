@@ -1,5 +1,5 @@
 from OUTILS.enemy import enemy_dict
-from OUTILS.combat import combat
+from OUTILS.combat import *
 from OUTILS.display import *
 
 def page26(gameState: dict) -> int:
@@ -13,9 +13,7 @@ def page26(gameState: dict) -> int:
         display("Congratulations, you have angered the Dev Gods!")
         display("You are now cursed with Rabies. Your HP has been divided by 2.")
 
-        gameState["maxHealth"]//=2
-        gameState["health"]//=2
-        #todo: use tempStatModifier to be able to restore life at some point
+        applyTempStat(gameState,"maxHealth",gameState["maxHealth"]//2)
     elif not hasWon:
         res=-1
 
