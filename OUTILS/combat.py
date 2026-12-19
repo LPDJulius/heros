@@ -6,6 +6,7 @@ from OUTILS.shop import changeAmountConsumables
 from OUTILS.levels import *
 from OUTILS.progressBar import *
 from ASCII.ascii_heroes import *
+from OUTILS.save import saveGame
 
 """
 Fonctions annexes pour les combats.
@@ -386,13 +387,14 @@ def playerTurn(gameState:dict, enemies:list, firstTurn:bool)->None:
     """
     character(gameState)
     showBars(gameState,0)
-    optionList = ["Attack", "Regen mana/stamina", "Use a potion","Read a scroll", "Change equipment"]
+    optionList = ["Attack", "Regen mana/stamina", "Use a potion","Read a scroll", "Change equipment", "Save game progress"]
     if gameState["consumables"]["scroll"] == dict():
         optionList.remove("Read a scroll")
     if gameState["consumables"]["potion"] == dict():
         optionList.remove("Use a potion")
     if not firstTurn:
         optionList.remove("Change equipment")
+        optionList.remove("Save game progress")
     hasDoneSomething = False
     while not hasDoneSomething:
         i = getChoices(optionList, len(optionList)*[""])
@@ -409,7 +411,10 @@ def playerTurn(gameState:dict, enemies:list, firstTurn:bool)->None:
         elif chosenOption == "Change equipment":
             changeEquipment(gameState)
             optionList.remove("Change equipment")
-            
+        elif chosenOption == "Save game progress":
+            saveGame(gameState)
+            display("Progress succesfully saved.")
+            optionList.remove("Save game progress")
         else:
             print("Warning: that choice is not supported (from playerTurn)")
     return None
@@ -484,7 +489,7 @@ def combat(gameState: dict, enemies: list) -> bool:
         enemiesStr += enemy["name"]
 
     display(f"You start to fight {enemiesStr}.")
-    display("You can change your equipment without using your turn for the first turn.")
+    display("You can save your game progress and change your equipment without using your turn for the first turn.")
     
     while len(enemies) > 0 and gameState["health"] > 0:
         playerTurn(gameState,enemies, firstTurn)
