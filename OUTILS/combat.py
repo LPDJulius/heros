@@ -598,15 +598,16 @@ def regen(gameState:dict):
 
 
 def applyTempStat(gameState:dict, stat:str="health", amount:int=0, addEffect:bool=True)->None:
-    baseStat:str = stat.toLowerCase()   #fetching stat from maxStat
+    baseStat:str = stat
     if stat not in gameState["tempStatModifier"]: #add entry for new stat
         gameState["tempStatModifier"][stat] = 0
+    if stat[:3]=="max": #fetching stat from maxStat
+        baseStat = stat[3:].lower()
     if addEffect:
         gameState["tempStatModifier"][stat] += amount
         gameState[stat] += amount
-        if maxStat in gameState: 
-            gameState[maxStat] += amount
-    #todo: lower stat when ceiling is lowered (ie: health)
+        if gameState[baseStat] > gameState[stat]: #adjust ceiling
+            gameState[baseStat] = gameState[stat]
     else:
         gameState[stat] -= gameState["tempStatModifier"][stat]
         gameState["tempStatModifier"][stat] = 0
