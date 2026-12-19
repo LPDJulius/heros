@@ -413,12 +413,18 @@ def playerTurn(gameState:dict, enemies:list, firstTurn:bool)->None:
             optionList.remove("Change equipment")
         elif chosenOption == "Save game progress":
             saving=True
-            if hasSavefile():
+            isFull:bool=True
+            targetSlot:int=1
+            for slot in range(1,maxSaves+1):
+                if not hasSavefile(slot) and isFull:
+                    targetSlot=slot
+                    isFull=False
+            if isFull:
                 printText("Slot capacity is full, so your first savefile will be overwritten. Would you like to proceed anyway?\n")
                 if getChoices(["Overwrite savefile","Keep current"],["","Savefile was not overwritten."]) != 0:
                     saving=False
             if saving:
-                saveGame(gameState)
+                saveGame(gameState,targetSlot)
                 display("Progress succesfully saved.")
                 optionList.remove("Save game progress")
         else:

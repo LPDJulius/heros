@@ -4,7 +4,7 @@ import inspect
 import json
 import os
 
-maxSaves:int = 1 #currently allow 1 savefile only, should be customizable
+maxSaves:int = 2 #currently allow 1 savefile only, should be customizable
 saveVersion:int = 1
 totalPages:int = 52
 

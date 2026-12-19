@@ -19,7 +19,7 @@ def menu() -> dict:
             choices.append(savefileDesc(loadSave(slotNumber)))
 
     if len(choices) > 0:
-        display("1 savefile detected. Do you want to load it or start a new game?")
+        display("Savefiles detected. Do you want to load one or start a new game?") #handle multiple savefiles
         if getChoices(["Load savefile","Start a new game"], ["",""]) == 0:
             selectedSlot:int = getChoices(choices, len(choices)*[""])
             savefile:dict = loadSave(slots[selectedSlot])
