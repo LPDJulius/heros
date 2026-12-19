@@ -34,8 +34,7 @@ def menu() -> dict:
                     isNew = False
             else:
                 chosen = "Start a new game"
-        else: 
-            display("Starting new game.")
+                display("Starting new game.")
 
     if isNew:
         printText("=== CHARACTER CREATION ===\n")

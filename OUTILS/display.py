@@ -1,5 +1,5 @@
 from time import sleep
-speed:float=0.015 #recommended default is 0.015, set to 0 for debugging/disabling animations
+speed:float=0 #recommended default is 0.015, set to 0 for debugging/disabling animations
 
 def printText(text:str)->None:
     """Prints a text by printing its letters one by one.
