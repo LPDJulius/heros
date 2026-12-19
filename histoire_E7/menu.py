@@ -30,10 +30,10 @@ def menu() -> dict:
         "health": 1,
         "stamina": 0,
         "mana": 0,
-        "equipped": {"weapon":None, "armor":None,"amulet":None},
         "ally": None,
         "hasSpared": False,
         "firstLoop": True,
+        "tempStatModifier": {"health":0,"maxHealth":0,"phyStrength":0,"magicStrength":0,"dodge":0},
         "phyStrength": 1,
         "magicStrength": 1, #multiplicator for each spell
         "phyDefense": 0,
@@ -41,6 +41,7 @@ def menu() -> dict:
         "dodge":0.05,
         "gold": 0,
         "inventory": [],
+        "equipped": {"weapon":None, "armor":None,"amulet":None},
         "unlockedAttacks": ["Cute Punch"]
     }
 
