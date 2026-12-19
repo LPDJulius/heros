@@ -6,6 +6,7 @@ from OUTILS.shop import changeAmountConsumables
 from OUTILS.levels import *
 from OUTILS.progressBar import *
 from ASCII.ascii_heroes import *
+from OUTILS.save import saveGame, hasSavefile
 
 """
 Fonctions annexes pour les combats.
@@ -386,13 +387,14 @@ def playerTurn(gameState:dict, enemies:list, firstTurn:bool)->None:
     """
     character(gameState)
     showBars(gameState,0)
-    optionList = ["Attack", "Regen mana/stamina", "Use a potion","Read a scroll", "Change equipment"]
+    optionList = ["Attack", "Regen mana/stamina", "Use a potion","Read a scroll", "Change equipment", "Save game progress"]
     if gameState["consumables"]["scroll"] == dict():
         optionList.remove("Read a scroll")
     if gameState["consumables"]["potion"] == dict():
         optionList.remove("Use a potion")
     if not firstTurn:
         optionList.remove("Change equipment")
+        optionList.remove("Save game progress")
     hasDoneSomething = False
     while not hasDoneSomething:
         i = getChoices(optionList, len(optionList)*[""])
@@ -409,7 +411,16 @@ def playerTurn(gameState:dict, enemies:list, firstTurn:bool)->None:
         elif chosenOption == "Change equipment":
             changeEquipment(gameState)
             optionList.remove("Change equipment")
-            
+        elif chosenOption == "Save game progress":
+            saving=True
+            if hasSavefile():
+                printText("Slot capacity is full, so your first savefile will be overwritten. Would you like to proceed anyway?\n")
+                if getChoices(["Overwrite savefile","Keep current"],["","Savefile was not overwritten."]) != 0:
+                    saving=False
+            if saving:
+                saveGame(gameState)
+                display("Progress succesfully saved.")
+                optionList.remove("Save game progress")
         else:
             print("Warning: that choice is not supported (from playerTurn)")
     return None
@@ -484,7 +495,7 @@ def combat(gameState: dict, enemies: list) -> bool:
         enemiesStr += enemy["name"]
 
     display(f"You start to fight {enemiesStr}.")
-    display("You can change your equipment without using your turn for the first turn.")
+    display("You can save your game progress and change your equipment without using your turn for the first turn.")
     
     while len(enemies) > 0 and gameState["health"] > 0:
         playerTurn(gameState,enemies, firstTurn)
@@ -598,15 +609,24 @@ def regen(gameState:dict):
 
 
 def applyTempStat(gameState:dict, stat:str="health", amount:int=0, addEffect:bool=True)->None:
-    baseStat:str = stat.toLowerCase()   #fetching stat from maxStat
+    """Temp change a stat. Changes associated baseStat when ceiling is changed (ie: if maxHealth is divided, so is health)
+
+    Args:
+        gameState (dict): User gameState
+        stat (str, optional): Which stat to change. Defaults to "health".
+        amount (int, optional): How much to add, negative to lower it. Defaults to 0.
+        addEffect (bool, optional): use True to apply statChange and False to reset. Defaults to True.
+    """
+    baseStat:str = stat
     if stat not in gameState["tempStatModifier"]: #add entry for new stat
         gameState["tempStatModifier"][stat] = 0
+    if stat[:3]=="max": #fetching stat from maxStat
+        baseStat = stat[3:].lower()
     if addEffect:
         gameState["tempStatModifier"][stat] += amount
         gameState[stat] += amount
-        if maxStat in gameState: 
-            gameState[maxStat] += amount
-    #todo: lower stat when ceiling is lowered (ie: health)
+        if gameState[baseStat] > gameState[stat]: #adjust ceiling
+            gameState[baseStat] = gameState[stat]
     else:
         gameState[stat] -= gameState["tempStatModifier"][stat]
         gameState["tempStatModifier"][stat] = 0
