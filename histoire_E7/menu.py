@@ -7,54 +7,84 @@ from ASCII.ascii_heroes import character
 def menu() -> dict:
     """Création du personnage : retourne le dictionnaire gameState."""
     display("Press enter to start the game.")
-    printText("=== CHARACTER CREATION ===\n")
-    sleep(30*speed)
-    name:str = ""
-    while name == "":
-        name = getAnswer("Greetings, adventurer. What may your name be?")
-        if name == "":
-            display("Please enter a name that is not blank.")
-    classe: list = ["Knight", "Wizard", "Archer"]
-    gameState: dict = {
-        "name": name,
-        "class": "",
-        "lastHit": 0,
-        "lastMissed": False,
-        "maxHealth": 1,
-        "maxStamina": 0,
-        "maxMana": 0,
-        "consumables": {"potion":dict(),"scroll":dict(), "enemy drop":dict(), "other":dict()},
-        "maxStorage": 3,
-        "level": 1,
-        "XP": 0,
-        "health": 1,
-        "stamina": 0,
-        "mana": 0,
-        "equipped": {"weapon":None, "armor":None,"amulet":None},
-        "ally": None,
-        "hasSpared": False,
-        "firstLoop": True,
-        "phyStrength": 1,
-        "magicStrength": 1, #multiplicator of each spell
-        "phyDefense": 0,
-        "magicDefense": 0,
-        "dodge":0.05,
-        "gold": 0,
-        "inventory": [],
-        "unlockedAttacks": ["Cute Punch"]
-    }
 
-    printText("Pick your class : ")
-    sleep(20*speed)
-    choix: int = getChoices(["Knight", "Wizard", "Archer"],["","",""])
-    if choix == 0:
-        gameState["phyStrength"] = 7
-        gameState["health"] = 20
-        gameState["stamina"] = 10
-        gameState["mana"]=7
-        gameState["maxMana"]=7
-        gameState["maxStamina"] = 10
-        gameState["class"] = "knight"
+    isNew:bool=True
+
+    choices:list=[]
+    slots:list=[]
+    for slotNumber in range(1,maxSaves+1):
+        if hasSavefile(slotNumber):
+            slots.append(slotNumber)
+            choices.append(savefileDesc(loadSave(slotNumber)))
+
+    if len(choices) > 0:
+        display("Savefiles detected. Do you want to load one or start a new game?") #handle multiple savefiles
+        chosen:str="Back"
+        while chosen=="Back":
+            if getChoices(["Load savefile","Start a new game"],["",""]) == 0:
+                slotChoices:list = choices + ["Back"]
+                selectedSlot:int = getChoices(slotChoices,len(slotChoices)*[""])
+                chosen = slotChoices[selectedSlot]
+                if chosen!="Back":
+                    savefile:dict = loadSave(slots[selectedSlot])
+                    gameState = savefile["gameState"]
+                    gameState["page"] = savefile["page"]
+                    display("Savefile succesfully loaded.")
+                    isNew = False
+            else:
+                chosen = "Start a new game"
+                display("Starting new game.")
+
+    if isNew:
+        printText("=== CHARACTER CREATION ===\n")
+        sleep(20*speed)
+        name:str = ""
+        while name == "":
+            name = getAnswer("Greetings, adventurer. What may your name be?")
+            if name == "":
+                display("Please enter a name that is not blank.")
+        
+        gameState: dict = {
+            "name": name,
+            "class": "",
+            "lastHit": 0,
+            "lastMissed": False,
+            "maxHealth": 1,
+            "maxStamina": 0,
+            "maxMana": 0,
+            "consumables": {"potion":dict(),"scroll":dict(), "enemy drop":dict(), "other":dict()},
+            "maxStorage": 3,
+            "level": 1,
+            "XP": 0,
+            "health": 1,
+            "stamina": 0,
+            "mana": 0,
+            "ally": None,
+            "hasSpared": False,
+            "firstLoop": True,
+            "tempStatModifier": {"health":0,"maxHealth":0,"phyStrength":0,"magicStrength":0,"dodge":0},
+            "phyStrength": 1,
+            "magicStrength": 1, #multiplicator for each spell
+            "phyDefense": 0,
+            "magicDefense": 0,
+            "dodge":0.05,
+            "gold": 0,
+            "inventory": ["Amulet of Life"],
+            "equipped": {"weapon":None, "armor":None,"amulet":None},
+            "unlockedAttacks": ["Cute Punch"]
+        }
+        
+        printText("Pick your class : ")
+        sleep(20*speed)
+        choix: int = getChoices(["Knight", "Wizard", "Archer"],["","",""])
+        if choix == 0:
+            gameState["phyStrength"] = 7
+            gameState["health"] = 20
+            gameState["stamina"] = 10
+            gameState["mana"]=7
+            gameState["maxMana"]=7
+            gameState["maxStamina"] = 10
+            gameState["class"] = "knight"
 
     elif choix == 1:
         gameState["magicStrength"] = 10

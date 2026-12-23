@@ -267,23 +267,23 @@ def playerConsumable(gameState:dict, enemies:list, key:str="potion")->bool: #ex-
     return res
 
 
-def changeStats(gameState:dict, formerWeapon:dict, newWeapon:dict):
+def changeStats(gameState:dict, formerEquipment:dict, newEquipment:dict):
     """Changes the weapon and the stats depending on the former and new weapons.
 
     Args:
         gameState (dict): The game state.
-        formerWeapon (dict): The weapon the user had equipped.
-        newWeapon (dict): The weapon the user will equip.
+        formerEquipment (dict): The equipment the user had equipped.
+        newEquipment (dict): The equipment the user will equip.
     """
-    gameState["equipped"][newWeapon["slot"]] = newWeapon["name"]
-    gameState["inventory"].remove(newWeapon["name"])
-    if formerWeapon != {}:
-        gameState["inventory"].append(formerWeapon)
+    gameState["equipped"][newEquipment["slot"]] = newEquipment["name"]
+    gameState["inventory"].remove(newEquipment["name"])
+    if formerEquipment != {}:
+        gameState["inventory"].append(formerEquipment)
     for stat in ["phyStrength","magicStrength", "phyDefense", "magicDefense","maxMana","maxStamina"]:
-        if stat in newWeapon:
-            gameState[stat] += newWeapon[stat]
-        if stat in formerWeapon: #ah yes, such a perfectly balanced way to remove stats, with no exploits whatsoever! (hint: try swapping gear)
-            gameState[stat] -= formerWeapon[stat]
+        if stat in newEquipment:
+            gameState[stat] += newEquipment[stat]
+        if stat in formerEquipment: #ah yes, such a perfectly balanced way to remove stats, with no exploits whatsoever! (hint: try swapping gear)
+            gameState[stat] -= formerEquipment[stat]
 
 
 def changeEquipment(gameState:dict)->None:
@@ -469,6 +469,12 @@ def combat(gameState: dict, enemies: list) -> bool:
         for enemy in enemies:
             if "noAttack" not in enemy["specialAbilities"]:
                 enemyTurn(gameState, enemy)
+                if gameState["health"] <= 0 and gameState["equipped"]["amulet"] == "Amulet of Life":
+                    gameState["equipped"]["amulet"] = None
+                    gameState["health"] == gameState["maxHealth"]
+                    printText("As you feel that you are about to die, your Amulet of Life starts to shine.\n")
+                    printText("You feel better and better as the Amulet disappear, until you are fully healed and the Amulet disappear.")
+                    
     
     if gameState["health"] > 0:
         res = True

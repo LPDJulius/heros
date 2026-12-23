@@ -72,7 +72,8 @@ items: dict = { #rename item_dict later
         "uncommon": {"name": "Silver Amulet", "price": 25, "kind":"equipment", "slot": "amulet", "maxMana": 5, "maxStamina": 5},
         "rare": {"name": "Gold Amulet", "price": 45, "kind":"equipment", "slot": "amulet", "maxMana": 8, "maxStamina": 8},
         "epic": {"name": "Ruby Amulet", "price": 90, "kind":"equipment", "slot": "amulet", "maxMana": 12, "maxStamina": 12},
-        "legendary": {"name": "Soulstone Amulet", "price": 165, "kind":"equipment", "slot": "amulet", "maxMana": 17, "maxStamina": 17}
+        "legendary": {"name": "Soulstone Amulet", "price": 165, "kind":"equipment", "slot": "amulet", "maxMana": 17, "maxStamina": 17},
+        "special": {"name": "Amulet of Life", "price": 100, "kind":"equipment", "slot": "amulet", "use":{"rebirth":1}, "desc":"it can save you from death"}
     },
 # ------------------------------------------------------------------- purcharable consumables
     "healthPotion": {
